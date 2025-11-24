@@ -1,0 +1,644 @@
+/* =========================================
+   1. GLOBAL & RESET
+   ========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #eef1ff;
+    margin: 0;
+    padding: 0;
+    color: #333;
+    overflow-x: hidden; /* Mencegah scroll horizontal */
+}
+
+
+a { text-decoration: none; }
+
+/* ================
+   SIDEBAR CONFIG
+   ================ */
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: linear-gradient(135deg, #63509b 0%, #484f78 100%);
+    color: #F1F3FF;
+    z-index: 1000;
+    overflow-y: auto;
+    transition: all 0.3s ease;
+    box-shadow: 4px 0 10px rgba(0,0,0,0.1);
+}
+
+/* UKURAN JUDUL (BRAND) */
+.sidebar .brand {
+    padding: 25px 20px;
+    font-size: 2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #F1F3FF;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 15px;
+}
+
+/* LINK MENU (WARNA & UKURAN) */
+.sidebar a {
+    display: flex;
+    align-items: center;
+    padding: 14px 25px;
+
+    /* WARNA: Putih (Default) */
+    color: #F1F3FF;
+
+    text-decoration: none;
+    transition: 0.3s;
+    font-weight: 500;
+    border-left: 4px solid transparent;
+
+    /* UKURAN: Disamakan Admin & User */
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+}
+
+/* EFEK HOVER & ACTIVE (WARNA: Abu-abu) */
+.sidebar a:hover,
+.sidebar a.active {
+    background-color: rgba(255,255,255,0.1); /* Background agak terang */
+
+    /* WARNA TEKS SAAT HOVER: Abu-abu muda */
+    color: #d1d1d1;
+
+    border-left-color: #d1d1d1;
+}
+
+/* PERBAIKAN ICON (Agar tulisan User tidak terlihat kurus/kecil) */
+.sidebar a i {
+    margin-right: 12px;
+    width: 25px;
+    text-align: center;
+    font-size: 1.1rem !important;
+    color: inherit; /* Icon mengikuti warna teks */
+}
+
+/* Main Content mengikuti Sidebar */
+.main-content {
+    margin-left: 260px !important;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Responsive Mobile */
+@media (max-width: 768px) {
+    .sidebar { left: -260px; }
+    .main-content { margin-left: 0 !important; }
+}
+
+/* Judul Halaman Umum */
+.page-title {
+    font-weight: 700;
+    color: #484f78;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+/* =========================================
+   3. NAVBAR (Menu Atas User/Guest)
+   ========================================= */
+.navbar-custom {
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: 2rem;
+    padding: 1rem 0;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    color: #484f78 !important;
+    font-size: 1.5rem;
+}
+
+
+/* =========================================
+   KHUSUS DASHBOARD USER (DESAIN BARU)
+   ========================================= */
+
+/* 1. Hero Card (Kartu Ungu Besar) */
+.hero-card {
+    background-color: #68579C; /* Warna Ungu Tema */
+    background-image: linear-gradient(135deg, #68579C 0%, #484f78 100%); /* Sedikit gradasi agar elegan */
+    color: white;
+    border-radius: 16px;
+    border: none;
+    padding: 30px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(72, 79, 120, 0.2);
+}
+
+/* Hiasan lingkaran transparan di background (Opsional/Aesthetic) */
+.hero-card::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 200px;
+    height: 200px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+}
+
+/* 2. Avatar Profil Besar */
+.avatar-large {
+    width: 80px;
+    height: 80px;
+    background-color: #fff;
+    color: #484f78;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* 3. Teks di Hero Card */
+.hero-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.hero-subtitle {
+    font-size: 0.95rem;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+/* 4. Kartu Statistik Kecil (Putih) */
+.stat-card-user {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    border: none;
+    height: 100%;
+    transition: transform 0.3s;
+}
+
+.stat-card-user:hover {
+    transform: translateY(-5px);
+}
+
+.stat-icon-bg {
+    width: 45px;
+    height: 45px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+/* Warna Icon Background */
+.bg-icon-purple { background-color: rgba(72, 79, 120, 0.1); color: #484f78; }
+.bg-icon-green { background-color: rgba(25, 135, 84, 0.1); color: #198754; }
+.bg-icon-orange { background-color: rgba(253, 126, 20, 0.1); color: #fd7e14; }
+
+/* =========================================
+   6. ADMIN: DATA ANGGOTA & FORM (BARU)
+   ========================================= */
+
+/* Card Container Umum Admin */
+.card-custom {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.03);
+    background-color: #fff;
+}
+
+/* Styling Form Input Admin (Abu-abu muda) */
+.form-control, .form-select {
+    background-color: #f0f2f5;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 10px 15px;
+    color: #495057;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: #fff;
+    border-color: #484f78;
+    box-shadow: 0 0 0 0.2rem rgba(72, 79, 120, 0.15);
+}
+
+.form-label {
+    font-weight: 500;
+    color: #555;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+/* --- Tombol-tombol Admin --- */
+/* Tombol Ungu (Tambah) */
+.btn-purple {
+    background-color: #484f78;
+    color: white;
+    border-radius: 6px;
+    padding: 8px 20px;
+    border: 1px solid #484f78;
+    transition: 0.3s;
+}
+.btn-purple:hover {
+    background-color: #363b5b;
+    color: white;
+}
+
+/* Tombol Hijau (Simpan) */
+.btn-green {
+    background-color: #00ba28; /* Hijau terang sesuai desain */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 25px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+.btn-green:hover {
+    background-color: #009e22;
+    color: white;
+}
+
+/* Tombol Batal */
+.btn-outline-cancel {
+    border: 1px solid #ccc;
+    background-color: white;
+    color: #333;
+    border-radius: 6px;
+    padding: 8px 25px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+.btn-outline-cancel:hover {
+    background-color: #f8f9fa;
+    color: #000;
+}
+
+/* --- Tabel Data Anggota --- */
+.table-custom {
+    margin-bottom: 0;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+/* Header Tabel */
+.table-custom thead th {
+    background-color: #e9ecef; /* Header Abu-abu */
+    color: #495057;
+    border-bottom: none;
+    font-weight: 600;
+    padding: 12px;
+    font-size: 0.9rem;
+}
+
+/* Body Tabel */
+.table-custom tbody td {
+    vertical-align: middle;
+    padding: 12px;
+    color: #333;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 0.95rem;
+}
+
+.table-custom tbody tr:hover {
+    background-color: #fcfcfc;
+}
+
+/* --- Badge Status --- */
+
+/* Status: Lunas (User) & Aktif (Admin) */
+.badge-status-lunas, .badge-active {
+    background-color: #00ba28; /* Hijau Solid */
+    color: white;
+    padding: 5px 12px;
+    border-radius: 5px;
+    font-weight: 500;
+    font-size: 0.8rem;
+    display: inline-block;
+    text-align: center;
+}
+
+/* Status: Belum Lunas (User) & Non-Aktif (Admin) */
+.badge-status-belum, .badge-inactive {
+    background-color: #dc3545; /* Merah Solid */
+    color: white;
+    padding: 5px 12px;
+    border-radius: 5px;
+    font-weight: 500;
+    font-size: 0.8rem;
+    display: inline-block;
+    text-align: center;
+}
+
+/* Input Group (Search Bar) */
+.input-group-text {
+    background-color: #fff;
+    border-color: #ced4da;
+}
+
+/* --- TAMBAHAN UNTUK PEMASUKAN --- */
+
+/* Tombol Lihat Bukti (Biru) */
+.btn-blue {
+    background-color: #35457e;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 15px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.btn-blue:hover {
+    background-color: #5263a0;
+    color: white;
+}
+
+/* Style untuk Modal Gambar */
+.modal-body img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Input File Custom */
+input[type="file"]::file-selector-button {
+    background-color: #e9ecef;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    padding: 5px 10px;
+    margin-right: 15px;
+    color: #495057;
+    transition: 0.3s;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background-color: #dde0e3;
+}
+
+/* --- KHUSUS PENGELUARAN --- */
+
+/* Warna Nominal Pengeluaran (Merah) */
+.text-expense {
+    color: #dc3545;
+    font-weight: 700;
+}
+
+/* Warna Nominal Pemasukan (Hijau - untuk referensi) */
+.text-income {
+    color: #198754;
+    font-weight: 700;
+}
+
+/* Mempercantik Modal Bukti */
+.modal-content {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.modal-header {
+    background-color: #68579C;
+    color: white;
+}
+
+.modal-header .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+
+/* =========================================
+   HALAMAN PROFIL SAYA
+   ========================================= */
+
+/* Avatar Bulat dengan inisial */
+.avatar-profile {
+    width: 80px;
+    height: 80px;
+    background-color: #EAEBF9; /* Warna ungu muda */
+    color: #484F78; /* Warna ungu tua */
+    font-size: 2rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+/* Kotak Statistik (Divisi, Bergabung, Masa Aktif) */
+.stat-box {
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    background: #fff;
+    width: 100%;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: #6c757d; /* Abu-abu Bootstrap */
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.stat-value {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #333;
+}
+
+/* Container untuk 3 kotak statistik agar rapi */
+.stat-container {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    width: 100%;
+    max-width: 600px;
+}
+
+/* =========================================
+   HALAMAN EDIT PROFIL
+   ========================================= */
+
+/* Input Readonly (Abu-abu) agar terlihat beda */
+.form-control-readonly {
+    background-color: #f8f9fa !important; /* bg-light bootstrap */
+    color: #6c757d !important; /* text-muted */
+    cursor: not-allowed;
+}
+
+/* Input Editable (Putih sedikit beda) */
+.form-control-editable {
+    background-color: #fff;
+    border: 1px solid #ced4da;
+}
+
+/* Tombol Update Hijau Khusus */
+.btn-update-profile {
+    background-color: #00C040;
+    border: none;
+    color: white;
+    min-width: 100px;
+}
+
+.btn-update-profile:hover {
+    background-color: #009933; /* Hijau lebih gelap saat hover */
+    color: white;
+}
+
+.btn-cancel-profile {
+    min-width: 100px;
+}
+
+/* Teks Ungu Judul */
+.text-purple-title {
+    color: #484F78;
+    font-weight: bold;
+}
+
+/* =========================================
+   GLOBAL THEME (WARNA UNGU)
+   ========================================= */
+
+/* Mendefinisikan variabel warna agar konsisten */
+:root {
+    --primary-purple: #484f78;        /* Ungu Tua (Sesuai Sidebar) */
+    --primary-purple-hover: #3a4066;  /* Ungu Lebih Gelap (Saat Hover) */
+}
+
+/* Judul Halaman Berwarna Ungu */
+.text-purple-title {
+    color: var(--primary-purple);
+}
+
+/* Tombol Ungu (Dipakai di Iuran & Profil) */
+.btn-purple {
+    background-color: var(--primary-purple);
+    color: white;
+    border: 1px solid var(--primary-purple);
+    transition: all 0.3s ease;
+}
+
+.btn-purple:hover {
+    background-color: var(--primary-purple-hover);
+    border-color: var(--primary-purple-hover);
+    color: white;
+    transform: translateY(-1px); /* Efek naik sedikit saat di-hover */
+}
+
+/* Tombol Outline Ungu (Opsional jika nanti butuh) */
+.btn-outline-purple {
+    color: var(--primary-purple);
+    border: 1px solid var(--primary-purple);
+    background-color: transparent;
+}
+
+.btn-outline-purple:hover {
+    background-color: var(--primary-purple);
+    color: white;
+}
+
+/* Badge Status Lunas/Belum Lunas yang lebih rapi */
+.badge {
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    padding-top: 0.5em;
+    padding-bottom: 0.5em;
+}
+
+
+/* Nav Pills Ungu */
+    .nav-pills .nav-link.active {
+        background-color: #484f78; /* Ungu */
+        color: white;
+        border-color: #68579C !important;
+    }
+    .nav-pills .nav-link {
+        color: #6c757d;
+        background-color: white;
+        transition: all 0.3s;
+    }
+    .nav-pills .nav-link:hover {
+        background-color: #f8f9fa;
+        color: #68579C;
+    }
+    .text-purple-title {
+        color: #68579C;
+    }
+    .btn-outline-purple {
+        color: #68579C;
+        border-color: #68579C;
+    }
+    .btn-outline-purple:hover {
+        background-color: #68579C;
+        color: white;
+    }
+
+     /* CSS Khusus Tab */
+    .nav-pills .nav-link.active {
+        background-color: #68579C; /* Ungu */
+        color: white;
+        border-color: #68579C;
+    }
+    .nav-pills .nav-link {
+        color: #6c757d;
+        background-color: white;
+        transition: all 0.3s;
+    }
+    .nav-pills .nav-link:hover {
+        background-color: #f8f9fa;
+        color: #68579C;
+    }
+    .text-purple-title {
+        color: #68579C;
+    }
+    .btn-outline-purple {
+        color: #68579C;
+        border-color: #68579C;
+    }
+    .btn-outline-purple:hover {
+        background-color: #68579C;
+        color: white;
+    }
+
+    /* TAMBAHKAN INI DI FILE style.css */
+    .bg-purple {
+        background-color: #484f78 !important; /* Warna ungu tua sidebar */
+    }
+
+    .text-purple {
+        color: #484f78 !important;
+    }
+
+    /* tuisan nama bank */
+    .text-purple {
+        color: #484f78
+    }
+
+    .badge-bank-besar {
+    font-size: 1rem;       /* Ukuran tulisan (makin besar angkanya, makin besar tulisan) */
+    padding: 10px 20px;       /* Jarak dalam: 12px (atas-bawah), 25px (kiri-kanan) */
+    border-radius: 8px;       /* Kelengkungan sudut kotak */
+    letter-spacing: 1px;      /* Jarak antar huruf agar lebih elegan */
+    }
+
